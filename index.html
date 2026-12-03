@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>동창 연락처 등록</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+         background: #f4f6fb; color: #222; }
+  .card { max-width: 440px; margin: 24px auto; background: #fff; border-radius: 16px;
+          padding: 28px 22px; box-shadow: 0 4px 18px rgba(0,0,0,.07); }
+  h1 { font-size: 21px; margin: 0 0 6px; }
+  .sub { color: #666; font-size: 14px; margin: 0 0 22px; }
+  label { display: block; font-weight: 600; font-size: 14px; margin: 16px 0 6px; }
+  label span { font-weight: 400; color: #999; }
+  input[type=text], input[type=tel] { width: 100%; padding: 13px 12px; font-size: 17px;
+          border: 1px solid #ccd; border-radius: 10px; }
+  input:focus { outline: 2px solid #3b6ef5; border-color: transparent; }
+  button { width: 100%; margin-top: 22px; padding: 15px; font-size: 17px; font-weight: 700;
+           color: #fff; background: #3b6ef5; border: 0; border-radius: 10px; cursor: pointer; }
+  button:disabled { background: #9db3f0; }
+  .msg { margin-top: 16px; font-size: 15px; text-align: center; min-height: 20px; }
+  .err { color: #d33; }
+  .done { text-align: center; padding: 20px 0; }
+  .done .big { font-size: 44px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div id="formBox">
+    <h1 id="title"></h1>
+    <p class="sub">이름과 전화번호만 입력하면 끝! <span id="count"></span><br>
+       번호가 바뀌었으면 다시 입력하세요. 같은 번호는 자동으로 수정됩니다.<br>
+       입력한 연락처는 동창 명단으로 정리되어 공유됩니다.</p>
+
+    <label for="name">이름</label>
+    <input id="name" type="text" maxlength="20" autocomplete="name" placeholder="홍길동">
+
+    <label for="phone">휴대폰 번호</label>
+    <input id="phone" type="tel" inputmode="numeric" maxlength="13" placeholder="010-1234-5678">
+
+    <label for="note">근황 한마디 <span>(선택)</span></label>
+    <input id="note" type="text" maxlength="100" placeholder="예: 송파구 문정동 살아요.">
+
+    <button id="btn" onclick="send()">등록하기</button>
+    <div id="msg" class="msg"></div>
+  </div>
+
+  <div id="doneBox" class="done" style="display:none">
+    <div class="big">🎉</div>
+    <h1 id="doneText"></h1>
+    <p class="sub">고마워! 명단이 완성되면 공유할게요.</p>
+  </div>
+</div>
+
+<script>
+  // ===== 설정 (여기만 고치세요) =====
+  const TITLE = '○○고등학교 ○○회 동창 연락처';
+  const SCRIPT_URL = 'PASTE_APPS_SCRIPT_EXEC_URL_HERE';  // Apps Script 웹앱 /exec 주소
+
+  const $ = id => document.getElementById(id);
+  $('title').textContent = TITLE;
+  document.title = TITLE;
+
+  // 등록 인원 표시
+  fetch(SCRIPT_URL).then(r => r.json())
+    .then(r => { if (r.ok) $('count').textContent = '(현재 ' + r.count + '명 등록)'; })
+    .catch(() => {});
+
+  // 번호 입력 시 자동 하이픈
+  $('phone').addEventListener('input', e => {
+    const d = e.target.value.replace(/\D/g, '').slice(0, 11);
+    e.target.value = d.length < 4 ? d
+      : d.length < 8 ? d.slice(0,3) + '-' + d.slice(3)
+      : d.length < 11 ? d.slice(0,3) + '-' + d.slice(3,6) + '-' + d.slice(6)
+      : d.slice(0,3) + '-' + d.slice(3,7) + '-' + d.slice(7);
+  });
+
+  function send() {
+    const data = {
+      name: $('name').value, phone: $('phone').value,
+      note: $('note').value
+    };
+    $('msg').className = 'msg'; $('msg').textContent = '저장 중...';
+    $('btn').disabled = true;
+    fetch(SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },  // CORS 사전요청 방지
+      body: JSON.stringify(data)
+    })
+      .then(r => r.json())
+      .then(r => {
+        if (!r.ok) throw new Error(r.error);
+        $('formBox').style.display = 'none';
+        $('doneBox').style.display = 'block';
+        $('doneText').textContent = r.name + '님, ' + (r.updated ? '번호가 수정되었습니다!' : '등록 완료!');
+      })
+      .catch(err => {
+        $('btn').disabled = false;
+        $('msg').className = 'msg err';
+        $('msg').textContent = err.message || '저장에 실패했어요. 잠시 후 다시 시도해 주세요.';
+      });
+  }
+</script>
+</body>
+</html>
