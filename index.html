@@ -17,6 +17,8 @@
   input[type=text], input[type=tel] { width: 100%; padding: 13px 12px; font-size: 17px;
           border: 1px solid #ccd; border-radius: 10px; }
   input:focus { outline: 2px solid #3b6ef5; border-color: transparent; }
+  .agree { display: flex; gap: 10px; align-items: center; margin-top: 22px; font-size: 15px; color: #333; cursor: pointer; }
+  .agree input { width: 22px; height: 22px; margin: 0; flex-shrink: 0; accent-color: #3b6ef5; }
   button { width: 100%; margin-top: 22px; padding: 15px; font-size: 17px; font-weight: 700;
            color: #fff; background: #3b6ef5; border: 0; border-radius: 10px; cursor: pointer; }
   button:disabled { background: #9db3f0; }
@@ -49,7 +51,9 @@
     <label for="note">사는 곳</label>
     <input id="note" type="text" maxlength="100" placeholder="예: 서울 송파구 문정동">
 
-    <button id="btn" onclick="send()">등록하기</button>
+    <label class="agree" for="agree"><input id="agree" type="checkbox"> 위 정보를 86친구들과 공유하는데 동의함</label>
+
+    <button id="btn" onclick="send()">제출하기</button>
     <div id="msg" class="msg"></div>
   </div>
 
@@ -84,6 +88,11 @@
   });
 
   function send() {
+    if (!$('agree').checked) {
+      $('msg').className = 'msg err';
+      $('msg').textContent = '공유 동의에 체크해 주세요.';
+      return;
+    }
     const data = {
       name: $('name').value, phone: $('phone').value,
       sport: $('sport').value, job: $('job').value,
