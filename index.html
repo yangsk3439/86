@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>역사과 86 동창 연락처</title>
+<title>역사과 86. 화이팅!</title>
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
@@ -30,7 +30,7 @@
 <div class="card">
   <div id="formBox">
     <h1 id="title"></h1>
-    <p class="sub">이름과 전화번호만 입력하면 끝! <span id="count"></span><br>
+    <p class="sub">우리 서로 연락하며 지내자! <span id="count"></span><br>
        번호가 바뀌었으면 다시 입력하세요. 같은 번호는 자동으로 수정됩니다.<br>
        입력한 연락처는 동창 명단으로 정리되어 공유됩니다.</p>
 
@@ -44,10 +44,10 @@
     <input id="sport" type="text" maxlength="50" placeholder="예: 등산, 배드민턴, 수영">
 
     <label for="job">주로 하는 일 <span>(선택)</span></label>
-    <input id="job" type="text" maxlength="50" placeholder="예: 교사, 회사원, 자영업, 퇴직 후 여행">
+    <input id="job" type="text" maxlength="50" placeholder="예: 퇴직 후 여행, 도자기 배우기, 운동하기">
 
-    <label for="note">근황 한마디 <span>(선택)</span></label>
-    <input id="note" type="text" maxlength="100" placeholder="예: 송파구 문정동 살아요.">
+    <label for="note">사는 곳 <span>(선택)</span></label>
+    <input id="note" type="text" maxlength="100" placeholder="예: 서울 송파구 문정동">
 
     <button id="btn" onclick="send()">등록하기</button>
     <div id="msg" class="msg"></div>
@@ -62,7 +62,7 @@
 
 <script>
   // ===== 설정 (여기만 고치세요) =====
-  const TITLE = '역사과 86 동창 연락처';
+  const TITLE = '역사과 86. 화이팅!';
   const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxmhaXO4jEK4v92FCDUtl2MORxPrqExsXKMyuqUCFiQYPED1qtoakRmkaN3ZOhUFHWg/exec';  // Apps Script 웹앱 /exec 주소
 
   const $ = id => document.getElementById(id);
