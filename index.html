@@ -40,6 +40,12 @@
     <label for="phone">휴대폰 번호</label>
     <input id="phone" type="tel" inputmode="numeric" maxlength="13" placeholder="010-1234-5678">
 
+    <label for="sport">요즘 하는 운동 <span>(선택)</span></label>
+    <input id="sport" type="text" maxlength="50" placeholder="예: 등산, 배드민턴, 수영">
+
+    <label for="job">주로 하는 일 <span>(선택)</span></label>
+    <input id="job" type="text" maxlength="50" placeholder="예: 고등학교 교사, 회사원, 자영업, 퇴직 후 텃밭 가꾸기">
+
     <label for="note">근황 한마디 <span>(선택)</span></label>
     <input id="note" type="text" maxlength="100" placeholder="예: 송파구 문정동 살아요.">
 
@@ -80,6 +86,7 @@
   function send() {
     const data = {
       name: $('name').value, phone: $('phone').value,
+      sport: $('sport').value, job: $('job').value,
       note: $('note').value
     };
     $('msg').className = 'msg'; $('msg').textContent = '저장 중...';
